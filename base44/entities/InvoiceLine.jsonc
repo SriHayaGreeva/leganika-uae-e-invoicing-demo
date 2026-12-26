@@ -1,0 +1,67 @@
+{
+  "name": "InvoiceLine",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string"
+    },
+    "line_number": {
+      "type": "number",
+      "default": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1
+    },
+    "unit": {
+      "type": "string",
+      "default": "C62",
+      "description": "UN/ECE unit code"
+    },
+    "unit_price": {
+      "type": "number",
+      "default": 0
+    },
+    "line_net": {
+      "type": "number",
+      "description": "quantity * unit_price"
+    },
+    "vat_category": {
+      "type": "string",
+      "enum": [
+        "S",
+        "Z",
+        "E",
+        "O",
+        "K",
+        "AE"
+      ],
+      "default": "S",
+      "description": "S standard, Z zero, E exempt, O outside scope, K reverse charge, AE outside tax scope"
+    },
+    "vat_rate": {
+      "type": "number",
+      "default": 5
+    },
+    "vat_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "line_total": {
+      "type": "number",
+      "default": 0
+    },
+    "item_classification_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "description",
+    "quantity",
+    "unit_price"
+  ]
+}

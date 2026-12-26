@@ -1,0 +1,62 @@
+{
+  "name": "ASPTransmission",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "outbound",
+        "inbound"
+      ],
+      "default": "outbound"
+    },
+    "asp_reference_id": {
+      "type": "string"
+    },
+    "peppol_message_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted_by_asp",
+        "transmitted_over_peppol",
+        "fta_acknowledged",
+        "fta_cleared",
+        "fta_rejected",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "fta_status": {
+      "type": "string"
+    },
+    "response_payload": {
+      "type": "string"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "last_updated": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "direction"
+  ]
+}

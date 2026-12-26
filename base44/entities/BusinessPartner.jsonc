@@ -1,0 +1,74 @@
+{
+  "name": "BusinessPartner",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "tin": {
+      "type": "string"
+    },
+    "trn": {
+      "type": "string",
+      "description": "VAT Registration Number"
+    },
+    "peppol_id": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "default": "AE"
+    },
+    "address_line": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "emirate": {
+      "type": "string",
+      "enum": [
+        "Abu Dhabi",
+        "Dubai",
+        "Sharjah",
+        "Ajman",
+        "Umm Al Quwain",
+        "Ras Al Khaimah",
+        "Fujairah",
+        ""
+      ]
+    },
+    "partner_type": {
+      "type": "string",
+      "enum": [
+        "buyer",
+        "supplier",
+        "both"
+      ],
+      "default": "buyer"
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "B2B",
+        "B2G",
+        "B2C",
+        "export"
+      ],
+      "default": "B2B"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

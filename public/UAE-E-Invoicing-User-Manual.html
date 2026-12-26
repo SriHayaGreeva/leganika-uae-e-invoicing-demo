@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le GANIKA UAE E-Invoicing — User Manual</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#1e293b; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin:0; line-height:1.6; }
+  .cover { background: linear-gradient(135deg,#0f172a,#334155); color:#fff; padding:64px 48px; }
+  .cover h1 { font-size:34px; margin:0 0 8px; }
+  .cover p { margin:4px 0; opacity:.85; font-size:14px; }
+  .wrap { max-width:880px; margin:0 auto; padding:40px 24px 80px; }
+  h2 { font-size:22px; margin:40px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+  h3 { font-size:15px; margin:20px 0 6px; color:var(--accent); }
+  h3:first-of-type { margin-top:0; }
+  p { color:var(--muted); font-size:14px; margin:0 0 10px; }
+  .toc { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:24px 0; }
+  .toc h4 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#94a3b8; }
+  .toc ol { margin:0; padding-left:20px; columns:2; }
+  .toc li { font-size:13px; margin-bottom:4px; }
+  .toc a { color:var(--accent); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  .section { margin-bottom:28px; }
+  .tip { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; font-size:13px; color:#92400e; margin-top:12px; }
+  .footer { margin-top:60px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:#94a3b8; text-align:center; }
+  @media print { .cover { padding:40px 24px; } .wrap { padding:20px; } }
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>Le GANIKA — UAE E-Invoicing Portal</h1>
+  <p>User Manual</p>
+  <p>PINT AE Compliance · Version 1.0</p>
+  <p>Document generated for operational use</p>
+</div>
+<div class="wrap">
+  <div class="toc">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#dashboard">Compliance Dashboard</a></li>
+      <li><a href="#invoices">Invoice Workspace</a></li>
+      <li><a href="#validation">Validation Center</a></li>
+      <li><a href="#approvals">Approvals</a></li>
+      <li><a href="#transmissions">ASP Transmission</a></li>
+      <li><a href="#sap">SAP Sync &amp; Reconciliation</a></li>
+      <li><a href="#reports">Reports &amp; Vendor Rankings</a></li>
+      <li><a href="#audit">Audit Log</a></li>
+      <li><a href="#settings">Settings &amp; Master Data</a></li>
+      <li><a href="#help">Help Center &amp; Learning</a></li>
+    </ol>
+  </div>
+
+  <h2 id="dashboard">1. Compliance Dashboard</h2>
+  <div class="section">
+    <h3>Overview</h3>
+    <p>The Dashboard gives a real-time snapshot of your e-invoicing compliance posture: monthly invoice volume, pending approvals, validation failures, FTA clearance counts, and failed transmissions.</p>
+    <h3>Key widgets</h3>
+    <p>KPI cards surface month-to-date counts. The Invoice Volume chart tracks 6-month trends. The Value by VAT Treatment pie breaks down your tax mix. The Status Funnel shows how invoices move through the lifecycle. Compliance Deadlines flag upcoming UAE MoF phase dates.</p>
+    <h3>Vendor Performance</h3>
+    <p>The Vendor Performance panel ranks suppliers by average time from invoice receipt to SAP transmission, flagging any supplier exceeding the 48h benchmark as consistently slow.</p>
+    <div class="tip">Tip: Use the Recent Invoices table to jump straight into a record — click any invoice number to open its detail page.</div>
+  </div>
+
+  <h2 id="invoices">2. Invoice Workspace</h2>
+  <div class="section">
+    <h3>Creating an invoice</h3>
+    <p>Click New Invoice to open the form. Fill in the header (invoice number, type, dates, currency, parties), add line items, and the system auto-calculates line nets, VAT, and totals. Validation runs live as you type.</p>
+    <h3>Invoice types</h3>
+    <p>380 (Invoice), 381 (Credit Note), 383 (Debit Note), 389 (Self-billed). Credit notes require a credit note reason code and a reference to the original invoice.</p>
+    <h3>Importing</h3>
+    <p>Use Import to bulk-load invoices from CSV/Excel. The file is parsed, mapped to the PINT AE schema, and created as drafts for validation.</p>
+    <h3>Editing</h3>
+    <p>Drafts and validation-failed invoices can be edited. Once submitted for approval, an invoice is locked until approved or rejected.</p>
+  </div>
+
+  <h2 id="validation">3. Validation Center</h2>
+  <div class="section">
+    <h3>How validation works</h3>
+    <p>Every invoice is checked against the PINT AE business rule set: mandatory fields, TRN formats, mathematical reconciliation of totals, VAT category consistency, and document-type-specific constraints.</p>
+    <h3>Severity</h3>
+    <p>Errors block transmission; warnings are advisory. An invoice with blocking errors moves to validation_failed and must be corrected before re-submission.</p>
+    <h3>Bulk revalidation</h3>
+    <p>Select multiple invoices and re-run validation to clear issues in batches. Results are persisted per invoice and visible on the detail page's Validations tab.</p>
+  </div>
+
+  <h2 id="approvals">4. Approvals</h2>
+  <div class="section">
+    <h3>The approval queue</h3>
+    <p>Invoices submitted for approval appear here. Review the totals, parties, and validation status, then Approve or Reject.</p>
+    <h3>Rejection</h3>
+    <p>Rejecting requires a reason, which is recorded in the audit trail and returned to the originator for correction.</p>
+    <h3>After approval</h3>
+    <p>Approved invoices become eligible for ASP transmission and SAP finance posting.</p>
+  </div>
+
+  <h2 id="transmissions">5. ASP Transmission</h2>
+  <div class="section">
+    <h3>Outbound flow</h3>
+    <p>From an approved invoice, click Transmit to ASP. The system generates the PINT AE XML, submits it to your accredited ASP, and records an ASPTransmission with a reference ID.</p>
+    <h3>Status polling</h3>
+    <p>Transmissions move through pending → accepted_by_asp → transmitted_over_peppol → fta_cleared (or fta_rejected). Use Poll Status to refresh the latest state from the ASP.</p>
+    <h3>Retries</h3>
+    <p>Failed transmissions are retried automatically. The retry count and last error are shown per transmission.</p>
+    <h3>Inbound</h3>
+    <p>Inbound invoices received via Peppol appear in the Inbound tab for matching and processing.</p>
+  </div>
+
+  <h2 id="sap">6. SAP Sync &amp; Reconciliation</h2>
+  <div class="section">
+    <h3>SAP Sync Status</h3>
+    <p>This dashboard shows which invoices have been posted to SAP as finance entries, which are pending, and which failed. Failed syncs can be retried from here.</p>
+    <h3>Reconciliation</h3>
+    <p>The SAP Reconciliation report compares portal invoice statuses against SAP S/4HANA records to identify mismatches (missing in SAP, amount mismatches, or extra SAP records).</p>
+    <h3>Clearance push-back</h3>
+    <p>Once an invoice is FTA-cleared, the clearance status and FTA reference can be pushed back to the originating SAP billing document.</p>
+  </div>
+
+  <h2 id="reports">7. Reports &amp; Vendor Rankings</h2>
+  <div class="section">
+    <h3>Available reports</h3>
+    <p>VAT summary, transmission success rates, invoice aging analysis, and the full audit trail export. Use tabs to switch between views.</p>
+    <h3>Vendor Rankings</h3>
+    <p>A dedicated report ranks suppliers by average invoice-to-transmission time against your internal efficiency benchmark, tagging each as consistently meeting or missing targets.</p>
+  </div>
+
+  <h2 id="audit">8. Audit Log</h2>
+  <div class="section">
+    <h3>Three trails</h3>
+    <p>Invoice Lifecycle (every status transition), User Activity (human actions only, grouped by user), and Transaction Trail (ASP transmissions + SAP postings, including failures).</p>
+    <h3>Filtering &amp; export</h3>
+    <p>Each trail supports search, date, and type filters, plus CSV export for compliance evidence.</p>
+    <h3>Immutability</h3>
+    <p>Audit entries are append-only — they cannot be edited or deleted, ensuring a defensible compliance record.</p>
+  </div>
+
+  <h2 id="settings">9. Settings &amp; Master Data</h2>
+  <div class="section">
+    <h3>Legal entities</h3>
+    <p>Register your taxable entities with TIN, TRN, Peppol ID, emirate, and mandate phase. These drive invoice headers and SAP company codes.</p>
+    <h3>Business partners</h3>
+    <p>Maintain buyers and suppliers with their TRNs and Peppol IDs. Partners can be synced from SAP or imported in bulk via Vendor Import.</p>
+    <h3>Master data</h3>
+    <p>VAT categories, tax rates, unit codes, and currencies are managed here and used across validation and generation.</p>
+  </div>
+
+  <h2 id="help">10. Help Center &amp; Learning</h2>
+  <div class="section">
+    <h3>User Manual</h3>
+    <p>A searchable, sectioned guide covering every module — the same content as this document, available in-app.</p>
+    <h3>Process Flows</h3>
+    <p>Visual step-by-step diagrams for the Invoice Lifecycle, Approval Flow, and SAP Sync Flow.</p>
+    <h3>Learning Path</h3>
+    <p>A gamified self-learning course with 8 modules, each with a checklist and knowledge-check quiz. Completing modules earns XP, levels you up, and unlocks badges. Progress is saved in your browser.</p>
+  </div>
+
+  <div class="footer">
+    Le GANIKA UAE E-Invoicing Portal · User Manual v1.0 · This portal prepares invoices for PINT AE compliance; final transmission requires an accredited ASP connection.
+  </div>
+</div>
+</body>
+</html>

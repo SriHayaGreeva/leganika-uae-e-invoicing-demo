@@ -1,0 +1,77 @@
+{
+  "name": "LegalEntity",
+  "type": "object",
+  "properties": {
+    "legal_name": {
+      "type": "string"
+    },
+    "tin": {
+      "type": "string",
+      "description": "Tax Identification Number"
+    },
+    "trn": {
+      "type": "string",
+      "description": "VAT Registration Number (15 digits)"
+    },
+    "peppol_id": {
+      "type": "string",
+      "description": "Peppol Participant ID"
+    },
+    "address_line": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "emirate": {
+      "type": "string",
+      "enum": [
+        "Abu Dhabi",
+        "Dubai",
+        "Sharjah",
+        "Ajman",
+        "Umm Al Quwain",
+        "Ras Al Khaimah",
+        "Fujairah"
+      ]
+    },
+    "country": {
+      "type": "string",
+      "default": "AE"
+    },
+    "free_zone_flag": {
+      "type": "boolean",
+      "default": false
+    },
+    "mandate_phase": {
+      "type": "string",
+      "enum": [
+        "phase_1_large",
+        "phase_2_small_govt",
+        "not_yet"
+      ],
+      "default": "phase_1_large"
+    },
+    "go_live_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "asp_appointment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "asp_appointment_deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "legal_name",
+    "tin",
+    "trn"
+  ]
+}

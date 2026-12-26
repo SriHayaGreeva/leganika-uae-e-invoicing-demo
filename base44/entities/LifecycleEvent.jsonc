@@ -1,0 +1,48 @@
+{
+  "name": "LifecycleEvent",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "created",
+        "edited",
+        "validated",
+        "validation_failed",
+        "submitted_for_approval",
+        "approved",
+        "rejected",
+        "sent_to_asp",
+        "asp_accepted",
+        "fta_cleared",
+        "fta_rejected",
+        "resubmitted",
+        "archived",
+        "inbound_received"
+      ]
+    },
+    "from_state": {
+      "type": "string"
+    },
+    "to_state": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "event_type",
+    "to_state"
+  ]
+}
