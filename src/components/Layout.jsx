@@ -157,7 +157,7 @@ export default function Layout() {
               </div>
               <div className="hidden sm:block">
                 <p className="text-xs font-semibold text-slate-900">Finance Manager</p>
-                <p className="text-[10px] text-slate-500">admin@leganika.ae</p>
+                <p className="text-[10px] text-slate-500">admin@example.test</p>
               </div>
               <ChevronDown className="w-4 h-4 text-slate-400 hidden sm:block" />
             </div>
